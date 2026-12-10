@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-205836-313F-CommonAnchorSpectralAnglesWithPrescribedSigns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma_j$ be the product of the prescribed edge signs around the cycle closed by $\\ell_j\\to1$, and let $\\sigma_N$ be the product around the spanning cycle. Write\n$$\nq_j=N-\\ell_j,\\quad\ns=\\sin(N\\theta),\\quad c=\\sigma_N\\cos(N\\theta),\\quad\nb_j=\\sigma_j\\sin(q_j\\theta),\\quad a_j=\\sigma_N\\sigma_j\\cos(q_j\\theta).\n$$\n\nFor every allowed graph and sign assignment, every $0<\\theta<\\pi$, and every $r>0$, prove that some matrix $A$ in the family has $r e^{\\mathrm{i}\\theta}$ as an eigenvalue if and only if both of the following tests pass.\n\n1. If $s\\ne0$, some $j$ has $b_j s>0$. If $s=0$, either every $b_j$ is zero or some $j,k$ satisfy $b_j>0>b_k$.\n2. At least one of these alternatives holds.\n   - $s=0$ and $c>0$.\n   - Some $j$ satisfies $b_j s>0$ and $b_j(c b_j-a_j s)>0$.\n   - Some $j$ satisfies $b_j=0$ and $a_j<0$.\n   - Some $j,k$ satisfy $b_j>0>b_k$ and $-a_j b_k+a_k b_j<0$.\n\nAlso prove that realizability is constant on each open component of $(0,\\pi)\\setminus\\mathcal G_N$, where\n$$\n\\mathcal G_N=\\{k\\pi/d : d,k\\in\\mathbb Z,\\ 1\\le d\\le N,\\ 0\\le k\\le d\\}.\n$$\nIn particular, the answer agrees for any two angles in the same component and any independently chosen positive radii. At interior grid points apply the pointwise test above.",
+          "title": "Attainable spectral angles with prescribed common-anchor edge signs",
+          "value": "Gives a finite trigonometric test for each prescribed sign pattern and determines its realizable angles by open grid components and individual grid points."
+        },
+        "zh": {
+          "statement": "记 $\\sigma_j$ 为由返回弧 $\\ell_j\\to1$ 闭合的有向环上各弧指定符号的乘积，记 $\\sigma_N$ 为生成环上各弧指定符号的乘积。令\n$$\nq_j=N-\\ell_j,\\quad\ns=\\sin(N\\theta),\\quad c=\\sigma_N\\cos(N\\theta),\\quad\nb_j=\\sigma_j\\sin(q_j\\theta),\\quad a_j=\\sigma_N\\sigma_j\\cos(q_j\\theta).\n$$\n\n证明对每个满足下述条件的图和符号指定、每个 $0<\\theta<\\pi$ 以及每个 $r>0$，矩阵族中存在以 $r e^{\\mathrm{i}\\theta}$ 为特征值的矩阵 $A$，当且仅当以下两项检验均通过。\n\n1. 若 $s\\ne0$，则存在 $j$ 使 $b_j s>0$。若 $s=0$，则所有 $b_j$ 都为零，或存在 $j,k$ 使 $b_j>0>b_k$。\n2. 以下四个条件至少有一个成立。\n   - $s=0$ 且 $c>0$。\n   - 存在 $j$ 使 $b_j s>0$ 且 $b_j(c b_j-a_j s)>0$。\n   - 存在 $j$ 使 $b_j=0$ 且 $a_j<0$。\n   - 存在 $j,k$ 使 $b_j>0>b_k$ 且 $-a_j b_k+a_k b_j<0$。\n\n再证明可实现性在 $(0,\\pi)\\setminus\\mathcal G_N$ 的每个开连通分支上恒定，其中\n$$\n\\mathcal G_N=\\{k\\pi/d : d,k\\in\\mathbb Z,\\ 1\\le d\\le N,\\ 0\\le k\\le d\\}.\n$$\n同一分支内任选两个角度，并为它们分别指定任意正半径，所得的可实现性相同。对区间内的网格点直接使用上述逐角判据。",
+          "title": "共同锚点有向环在指定弧符号下的可实现谱角",
+          "value": "为每种指定符号给出有限三角判据，并通过开网格分支和单独的网格点确定可实现的谱角。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jonas Michel",
+          "Fearghal O’Donncha",
+          "Biswajit Basu"
+        ],
+        "locator": "arXiv:2612.12926v1, §6, p. 34, paragraph beginning “Finally, the results rely on the convention”, specialized to prescribed signs and freely varying positive magnitudes for the common-anchor family of §4.2, pp. 19–21. See also §2.1 for the matrix and angle conventions.",
+        "path": "README.md",
+        "prior_credit": "Michel, O’Donncha and Basu posed the extension question and proved the common-anchor classification for the family allowing zero weights. Trureturing contributors obtained the prescribed-sign pointwise criterion and grid-cell constancy at the cited revision.",
+        "revision": "9b0b923b97749a50bbd5068833c7d95517e547fb",
+        "sha256": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d"
+      },
+      "state": "preparing",
+      "target_digest": "5a953cdd72c0598c4a9b6e3561cdb4755a010c93586297671b8f154cf5cb275d"
+    }
+  }
 }

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "T may be empty. Index 0 in T represents the anchor loop and Fin.last n is reserved for the spanning return.",
+      "clause": "graph",
+      "conclusion": "The graph on Fin (n+1) has the entire directed spanning cycle and exactly the specified optional returns to its anchor.",
+      "definitions": "N=n+1 and the one-based label ℓ corresponds to index ℓ−1. AllowedArc is successor or return to 0 from the last vertex or T.",
+      "dependencies": "Uses Mathlib Fin, Finset, natural successor and the matrix convention of paper §2.1 and §4.2.",
+      "hypotheses": "The global first two implications impose N≥2 and exclude the mandatory return from T. Finset membership enforces distinct returns.",
+      "nonvacuity": "For n=1 the two-vertex cycle exists with either choice of the optional anchor loop. Every allowed distinct return set is represented.",
+      "quantifiers": "For every n with 0<n and every finite T omitting Fin.last n, the theorem ranges over all distinct optional returns.",
+      "scope_and_credit": "Michel, O’Donncha and Basu §4.2 pp.19–21 specify the common-anchor graph for m≥1. Proposition 4.1 supplies m=0 and §6 p.34 asks about restricted families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The loop and spanning return are covered by the return condition. Unused sign arguments at absent returns and the final shift have no effect.",
+      "clause": "edge-signs",
+      "conclusion": "All real matrices with the chosen sign pattern are represented by signedSupport. Values on nonedges are forced to zero.",
+      "definitions": "The support equivalence fixes A dst src nonzero exactly on allowed arcs. Multiplication by its assigned sign is strictly positive on each shift or return.",
+      "dependencies": "Uses allowedArc and isSign in the same frozen file, with the real Matrix type. Paper §2.1 uses destination row and source column.",
+      "hypotheses": "The theorem requires isSign pointwise on both functions. Exactly the entries of allowed arcs carry positive magnitude with fixed sign.",
+      "nonvacuity": "Assign each allowed entry its sign and every other entry zero to obtain an admissible matrix for every graph and sign assignment.",
+      "quantifiers": "For each graph, shift and ret range over all functions on Fin (n+1), with every value constrained to 1 or −1.",
+      "scope_and_credit": "The assigned signs and freely varying positive magnitudes specialize the sign-restriction branch of §6 p.34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the loop j=0 the product over preceding shifts equals one. The spanning return is present even when T is empty.",
+      "clause": "cycle-signs",
+      "conclusion": "Substituting Fin.last n produces the spanning sign σ_N. Restricting j to T yields the optional signs σ_j.",
+      "definitions": "cycleSign multiplies ret j by all shift k with k<j, exactly the edges of the path from vertex 1 to vertex ℓ and its return.",
+      "dependencies": "Uses finite products under BigOperators and the cycle-product convention of §4.2 p.19.",
+      "hypotheses": "The path indices are ordered Fin indices, and all actual shifts and returns have signs in {−1,1}.",
+      "nonvacuity": "Each product is ±1, and each optional sign belongs to a return in the graph, including the anchor loop.",
+      "quantifiers": "For each fixed sign pattern every optional cycle and the distinguished spanning cycle receive their product sign.",
+      "scope_and_credit": "The original paper defines W_N and W_ℓ as cycle products. Their prescribed signs are studied by the fixed Trureturing declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The optional index type can be empty. Vanishing sine or cosine at a grid point is allowed without division.",
+      "clause": "angle-coefficients",
+      "conclusion": "The scalarTest receives precisely the four trigonometric quantities in the frozen display with the correct signed cosine factors.",
+      "definitions": "N=n+1, ℓ=j.val.val+1 and q=N−ℓ=n−j.val.val. The code defines s=sin(Nθ), c=σ_N cos(Nθ), b_j=σ_j sin(q_jθ), a_j=σ_Nσ_j cos(q_jθ).",
+      "dependencies": "Uses the cycle sign product, Real.sin, Real.cos, and Eq. (7) at p.20 with q_j=N−ℓ_j.",
+      "hypotheses": "Fin.last n ∉ T ensures 1≤q_j≤N−1. All signs are ±1 and the real angle is in radians.",
+      "nonvacuity": "The exponent mapping lies within the finite grid bound N and each permitted angle defines every coefficient uniquely.",
+      "quantifiers": "For every permitted θ and each return j in T the coefficients are determined by the fixed signs and angle.",
+      "scope_and_credit": "The formula is the answer recorded in the dossier Gap and fixed Trureturing AngleCriterion lines 205–212.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Angles 0 and π are excluded. All interior grid points and empty return sets receive the same equivalence.",
+      "clause": "pointwise-realization",
+      "conclusion": "The biconditional equates actual matrix eigenvalue existence with angleTest, giving both necessity and sufficiency for every positive radius.",
+      "definitions": "realizes at lines 21–25 means an existential real matrix with signedSupport and r times the complex exponential of θ i in the complex spectrum.",
+      "dependencies": "Uses signedSupport, the spectrum over ℂ of A mapped into ℂ, and the scalar criterion. Paper §2.1 p.6 specifies angles and positive scaling.",
+      "hypotheses": "The signs are fixed across the test. Radius is strictly positive and θ lies in the open upper half-plane.",
+      "nonvacuity": "The sign family is inhabited for each graph. The fixed upstream examples at lines 327–365 distinguish two prescribed sign assignments.",
+      "quantifiers": "After universally choosing graph and signs, the theorem quantifies every real θ and r with 0<θ<π and r>0. The matrix existential is inside these choices.",
+      "scope_and_credit": "Paper §6 p.34 poses extension of angular characterizations to sign constraints. Fixed signed_spectral_angle lines 217–223 answers the selected classification subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If T is empty the nonzero-s branch fails when s≠0. At s=0 the universal all-zero condition holds even for empty T.",
+      "clause": "sum-feasibility",
+      "conclusion": "The sign test is exactly the first conjunct of scalarTest and must hold together with the strict cap.",
+      "definitions": "The first implication assumes s≠0 and requires b_j s>0. The second assumes s=0 and requires all b_j=0 or opposite strict signs among two coefficients.",
+      "dependencies": "Uses the finite index type T and real order and multiplication. The dossier Gap records the same two implications.",
+      "hypotheses": "The quantities are those defined by angleTest with T fixed and signs prescribed. The cap alternatives are conjoined separately.",
+      "nonvacuity": "The zero-sine and mixed-sign cases remain meaningful because neither case assumes the existence of a nonzero coefficient.",
+      "quantifiers": "For each θ both implications are imposed, with existential j or j,k and universal j over the finite optional return type.",
+      "scope_and_credit": "The explicit sign test belongs to Trureturing’s solution of the common-anchor sign-restricted classification. Paper Eq. (7) supplies the cycle polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is excluded in every strict comparison. When T is empty only the alternative s=0 and c>0 can hold.",
+      "clause": "strict-cap",
+      "conclusion": "The disjunction matches the second conjunct of scalarTest. Both conjuncts together decide actual signed spectral realizability.",
+      "definitions": "The four branches require s=0 and 0<c, a same-sign j with b_j(cb_j−a_js)>0, a zero b_j with a_j<0, or positive b_j and negative b_k with −a_jb_k+a_kb_j<0.",
+      "dependencies": "Uses real multiplication, subtraction and strict order with the same quantities as the dossier Gap and upstream AngleCriterion.",
+      "hypotheses": "The sign test at lines 28–29 is required in addition. The cap comparisons are strict, encoding positivity of the spanning magnitude.",
+      "nonvacuity": "The alternatives include grid angles at which coefficients vanish and angles with two coefficients of opposite signs.",
+      "quantifiers": "With θ and signs fixed, the four alternatives form a disjunction, and each j or k existential ranges over the optional returns.",
+      "scope_and_credit": "These four alternatives are the Trureturing answer to the sign-restriction classification and rely on signed cycle products in the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The grid includes 0 and π and repeated rational representations give the same element. Interior grid points use the separate pointwise criterion.",
+      "clause": "grid-definition",
+      "conclusion": "The Lean angleGrid includes exactly the real angles expressed in the frozen grid formula.",
+      "definitions": "The bounded integers 1≤d≤N and 0≤k≤d are equivalent to naturals with 0<d, d≤N and k≤d. The grid angle is kπ/d.",
+      "dependencies": "Uses Mathlib sets, natural-to-real coercion and Real.pi. The dossier Gap specifies the identical finite grid.",
+      "hypotheses": "N=n+1≥2 and d is strictly positive, so its coercion is positive and real division is defined.",
+      "nonvacuity": "For d=1 both endpoints occur, and the finite denominator bound leaves open components in (0,π).",
+      "quantifiers": "For fixed N the grid includes every θ representable by some denominator and numerator in the stated finite bounds.",
+      "scope_and_credit": "The grid is a finite presentation of the sign-restricted angle classification established by the fixed team solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty U yields no angle pair, singletons still permit radius independence. Interior grid points are covered by the pointwise biconditional.",
+      "clause": "grid-constancy",
+      "conclusion": "The biconditional compares two existential signed matrix realizations at independently chosen angles and radii, equivalent to constancy on each open component.",
+      "definitions": "An inhabited preconnected subset of the real line in the complement lies in one connected component. Each open component itself is preconnected.",
+      "dependencies": "Uses IsPreconnected, Set.Ioo, Disjoint, the actual matrix realizability predicate and the finite grid in the preceding clause.",
+      "hypotheses": "U is contained in Set.Ioo 0 Real.pi and disjoint from angleGrid (n+1). Both angles belong to U and both radii are strictly positive.",
+      "nonvacuity": "The finite grid leaves nonempty open intervals. Every such component gives a permitted U and can contain distinct angles.",
+      "quantifiers": "For each graph and signs, every preconnected U inside (0,π) disjoint from the grid, every θ,φ∈U and independently positive r,t are quantified.",
+      "scope_and_credit": "Fixed signed_spectral_angle_iff_on_grid_cell lines 284–295 proves this constancy as part of the finite description of the source classification subquestion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "15959efb6bbf6083930b5dc966b739f73a2cd167e292f1794c25dcc7d286df3e",
+  "repository": "lean4human/L4H-20261210-205836-313F-CommonAnchorSpectralAnglesWithPrescribedSigns",
+  "reviewer_operation": "site-review-2HjB1lVNq7a0Qhv7u0CQVsDxKrRKIY65h7QpMYAGuzA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper explicitly asks for extension of its angular characterizations to sign-restricted matrix families in §6 p.34. The common-anchor results in §4.2 pp.19–21, directed cycles in §4.1 p.18 and the matrix convention in §2.1 p.6 determine the graph and spectrum. The nine exact clauses cover the graph, fixed signs and exact support, cycle products, exponents and trigonometric definitions, every positive-radius eigenvalue equivalence, both feasibility implications, all four strict cap alternatives, the finite grid and component constancy. Both accepted translations preserve all quantifiers and mathematical relationships. The full frozen target represents a concrete, independently answerable angular classification subquestion of the original sign-restriction inquiry. The detailed criterion and grid are credited to the subsequent Trureturing solution, with the source question credited to the three original authors.",
+  "source_digest": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d",
+  "target_id": "proposition"
+}

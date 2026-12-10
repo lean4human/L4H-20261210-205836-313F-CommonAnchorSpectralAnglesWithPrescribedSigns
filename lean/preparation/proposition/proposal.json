@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge2$ be an integer. The graph consists of $1\\to2\\to\\cdots\\to N\\to1$ and the distinct added arcs $\\ell_j\\to1$, indexed by $1\\le j\\le m$ with $1\\le\\ell_j<N$. The set of added arcs may be empty. The return $\\ell_j=1$ is a loop at the anchor.",
+      "id": "graph",
+      "lean_fragment": "def MichelPrescribedSigns.allowedArc {n : ℕ} (T : Finset (Fin (n + 1)))\n    (src dst : Fin (n + 1)) : Prop :=\n  src.val + 1 = dst.val ∨ (dst = 0 ∧ (src = Fin.last n ∨ src ∈ T))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assign each arc $u\\to v$ a sign in $\\{-1,1\\}$ and identify its weight with $A_{vu}$. On each arc the entry has the assigned sign and may have any strictly positive magnitude. Every other entry is zero. The signs are held fixed. The matrix may depend on the angle and radius. Eigenvalues are taken over $\\mathbb C$, and angles are in radians.",
+      "id": "edge-signs",
+      "lean_fragment": "def MichelPrescribedSigns.signedSupport {n : ℕ} (T : Finset (Fin (n + 1)))\n    (shift ret : Fin (n + 1) → ℝ) (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) : Prop :=\n  (∀ dst src, A dst src ≠ 0 ↔ MichelPrescribedSigns.allowedArc T src dst) ∧\n    (∀ dst src, src.val + 1 = dst.val → 0 < shift src * A dst src) ∧\n    (∀ src, MichelPrescribedSigns.allowedArc T src 0 → 0 < ret src * A 0 src)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\sigma_j$ be the product of the prescribed edge signs around the cycle closed by $\\ell_j\\to1$, and let $\\sigma_N$ be the product around the spanning cycle.",
+      "id": "cycle-signs",
+      "lean_fragment": "noncomputable def MichelPrescribedSigns.cycleSign {n : ℕ}\n    (shift ret : Fin (n + 1) → ℝ) (j : Fin (n + 1)) : ℝ :=\n  ret j * ∏ k : Fin (n + 1), if k < j then shift k else 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq_j=N-\\ell_j,\\quad\ns=\\sin(N\\theta),\\quad c=\\sigma_N\\cos(N\\theta),\\quad\nb_j=\\sigma_j\\sin(q_j\\theta),\\quad a_j=\\sigma_N\\sigma_j\\cos(q_j\\theta).\n$$",
+      "id": "angle-coefficients",
+      "lean_fragment": "def MichelPrescribedSigns.angleTest {n : ℕ} (T : Finset (Fin (n + 1)))\n    (shift ret : Fin (n + 1) → ℝ) (θ : ℝ) : Prop :=\n  let σ := MichelPrescribedSigns.cycleSign shift ret\n  let s := Real.sin (((n + 1 : ℕ) : ℝ) * θ)\n  let c := σ (Fin.last n) * Real.cos (((n + 1 : ℕ) : ℝ) * θ)\n  let b : T → ℝ := fun j => σ j * Real.sin (((n - j.val.val : ℕ) : ℝ) * θ)\n  let a : T → ℝ := fun j => σ (Fin.last n) * σ j * Real.cos (((n - j.val.val : ℕ) : ℝ) * θ)\n  MichelPrescribedSigns.scalarTest s c b a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every allowed graph and sign assignment, every $0<\\theta<\\pi$, and every $r>0$, prove that some matrix $A$ in the family has $r e^{\\mathrm{i}\\theta}$ as an eigenvalue if and only if both of the following tests pass.",
+      "id": "pointwise-realization",
+      "lean_fragment": "      (∀ θ r : ℝ, 0 < θ → θ < Real.pi → 0 < r →\n        (MichelPrescribedSigns.realizes T shift ret θ r ↔\n          MichelPrescribedSigns.angleTest T shift ret θ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. If $s\\ne0$, some $j$ has $b_j s>0$. If $s=0$, either every $b_j$ is zero or some $j,k$ satisfy $b_j>0>b_k$.",
+      "id": "sum-feasibility",
+      "lean_fragment": "  ((s ≠ 0 → ∃ j, 0 < b j * s) ∧\n    (s = 0 → (∀ j, b j = 0) ∨ (∃ j k, 0 < b j ∧ b k < 0))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. At least one of these alternatives holds.\n   - $s=0$ and $c>0$.\n   - Some $j$ satisfies $b_j s>0$ and $b_j(c b_j-a_j s)>0$.\n   - Some $j$ satisfies $b_j=0$ and $a_j<0$.\n   - Some $j,k$ satisfy $b_j>0>b_k$ and $-a_j b_k+a_k b_j<0$.",
+      "id": "strict-cap",
+      "lean_fragment": "  ((s = 0 ∧ 0 < c) ∨\n    (∃ j, 0 < b j * s ∧ 0 < b j * (c * b j - a j * s)) ∨\n    (∃ j, b j = 0 ∧ a j < 0) ∨\n    (∃ j k, 0 < b j ∧ b k < 0 ∧ -a j * b k + a k * b j < 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also prove that realizability is constant on each open component of $(0,\\pi)\\setminus\\mathcal G_N$, where\n$$\n\\mathcal G_N=\\{k\\pi/d : d,k\\in\\mathbb Z,\\ 1\\le d\\le N,\\ 0\\le k\\le d\\}.\n$$",
+      "id": "grid-definition",
+      "lean_fragment": "def MichelPrescribedSigns.angleGrid (N : ℕ) : Set ℝ :=\n  {θ | ∃ d : ℕ, 0 < d ∧ d ≤ N ∧\n    ∃ k : ℕ, k ≤ d ∧ θ = (k : ℝ) * Real.pi / (d : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also prove that realizability is constant on each open component of $(0,\\pi)\\setminus\\mathcal G_N$, where\n$$\n\\mathcal G_N=\\{k\\pi/d : d,k\\in\\mathbb Z,\\ 1\\le d\\le N,\\ 0\\le k\\le d\\}.\n$$\nIn particular, the answer agrees for any two angles in the same component and any independently chosen positive radii. At interior grid points apply the pointwise test above.",
+      "id": "grid-constancy",
+      "lean_fragment": "      (∀ U : Set ℝ, IsPreconnected U → U ⊆ Set.Ioo (0 : ℝ) Real.pi →\n        Disjoint U (MichelPrescribedSigns.angleGrid (n + 1)) →\n        ∀ θ φ : ℝ, θ ∈ U → φ ∈ U → ∀ r t : ℝ, 0 < r → 0 < t →\n          (MichelPrescribedSigns.realizes T shift ret θ r ↔\n            MichelPrescribedSigns.realizes T shift ret φ t))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b0b923b97749a50bbd5068833c7d95517e547fb",
+  "reading": {
+    "en": {
+      "contribution": "An exact two-part trigonometric decision test is given for every fixed sign assignment and every positive radius. A finite grid determines the open components on which the decision is constant.",
+      "credit": "Jonas Michel, Fearghal O’Donncha and Biswajit Basu posed the restriction question in arXiv:2612.12926v1 §6 p.34 and established the unrestricted common-anchor result in §4.2. Trureturing contributors supplied the signed criterion and grid constancy at revision d7e5477d10c6685cc0562e5a0c26df47c5dcb9e0.",
+      "motivation": "Section 6 of Michel, O’Donncha and Basu asks whether spectral-angle characterizations extend to families with additional sign restrictions. The common-anchor graph has independently variable signed cycle products and yields a concrete classification subquestion.",
+      "statement": "Let $\\sigma_j$ be the product of the prescribed edge signs around the cycle closed by $\\ell_j\\to1$, and let $\\sigma_N$ be the product around the spanning cycle. Write\n$$\nq_j=N-\\ell_j,\\quad\ns=\\sin(N\\theta),\\quad c=\\sigma_N\\cos(N\\theta),\\quad\nb_j=\\sigma_j\\sin(q_j\\theta),\\quad a_j=\\sigma_N\\sigma_j\\cos(q_j\\theta).\n$$\n\nFor every allowed graph and sign assignment, every $0<\\theta<\\pi$, and every $r>0$, prove that some matrix $A$ in the family has $r e^{\\mathrm{i}\\theta}$ as an eigenvalue if and only if both of the following tests pass.\n\n1. If $s\\ne0$, some $j$ has $b_j s>0$. If $s=0$, either every $b_j$ is zero or some $j,k$ satisfy $b_j>0>b_k$.\n2. At least one of these alternatives holds.\n   - $s=0$ and $c>0$.\n   - Some $j$ satisfies $b_j s>0$ and $b_j(c b_j-a_j s)>0$.\n   - Some $j$ satisfies $b_j=0$ and $a_j<0$.\n   - Some $j,k$ satisfy $b_j>0>b_k$ and $-a_j b_k+a_k b_j<0$.\n\nAlso prove that realizability is constant on each open component of $(0,\\pi)\\setminus\\mathcal G_N$, where\n$$\n\\mathcal G_N=\\{k\\pi/d : d,k\\in\\mathbb Z,\\ 1\\le d\\le N,\\ 0\\le k\\le d\\}.\n$$\nIn particular, the answer agrees for any two angles in the same component and any independently chosen positive radii. At interior grid points apply the pointwise test above.",
+      "title": "Attainable spectral angles with prescribed common-anchor edge signs"
+    },
+    "zh": {
+      "contribution": "给出每个固定弧符号和每个正半径下逐角可实现性的两部分充要判据，并用有限角度网格描述开连通分支内恒定的判定结果。",
+      "credit": "原始提问归于 Jonas Michel、Fearghal O’Donncha 和 Biswajit Basu 的 arXiv:2612.12926v1 第 34 页第 6 节。第 4.2 节给出允许零权的共同锚点结果，指定符号判据和网格恒定性由固定版本 d7e5477d10c6685cc0562e5a0c26df47c5dcb9e0 的 Trureturing 贡献者解决。",
+      "motivation": "Michel、O’Donncha 和 Basu 在论文第 6 节提出附加符号限制下的谱角刻画问题。共同锚点图的各环积幅值可以独立选择，因此指定符号分类构成可独立回答的子问。",
+      "statement": "记 $\\sigma_j$ 为由返回弧 $\\ell_j\\to1$ 闭合的有向环上各弧指定符号的乘积，记 $\\sigma_N$ 为生成环上各弧指定符号的乘积。令\n$$\nq_j=N-\\ell_j,\\quad\ns=\\sin(N\\theta),\\quad c=\\sigma_N\\cos(N\\theta),\\quad\nb_j=\\sigma_j\\sin(q_j\\theta),\\quad a_j=\\sigma_N\\sigma_j\\cos(q_j\\theta).\n$$\n\n证明对每个满足下述条件的图和符号指定、每个 $0<\\theta<\\pi$ 以及每个 $r>0$，矩阵族中存在以 $r e^{\\mathrm{i}\\theta}$ 为特征值的矩阵 $A$，当且仅当以下两项检验均通过。\n\n1. 若 $s\\ne0$，则存在 $j$ 使 $b_j s>0$。若 $s=0$，则所有 $b_j$ 都为零，或存在 $j,k$ 使 $b_j>0>b_k$。\n2. 以下四个条件至少有一个成立。\n   - $s=0$ 且 $c>0$。\n   - 存在 $j$ 使 $b_j s>0$ 且 $b_j(c b_j-a_j s)>0$。\n   - 存在 $j$ 使 $b_j=0$ 且 $a_j<0$。\n   - 存在 $j,k$ 使 $b_j>0>b_k$ 且 $-a_j b_k+a_k b_j<0$。\n\n再证明可实现性在 $(0,\\pi)\\setminus\\mathcal G_N$ 的每个开连通分支上恒定，其中\n$$\n\\mathcal G_N=\\{k\\pi/d : d,k\\in\\mathbb Z,\\ 1\\le d\\le N,\\ 0\\le k\\le d\\}.\n$$\n同一分支内任选两个角度，并为它们分别指定任意正半径，所得的可实现性相同。对区间内的网格点直接使用上述逐角判据。",
+      "title": "共同锚点有向环在指定弧符号下的可实现谱角"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-205836-313F-CommonAnchorSpectralAnglesWithPrescribedSigns",
+  "review_scope": {
+    "boundary_cases": "Empty optional returns, the anchor loop, mixed signs, zero optional sine coefficients, equality at the strict cap and interior grid points are covered. Both endpoints are excluded from the angle interval.",
+    "correspondence": {
+      "conclusion": "For every allowed graph, signs, angle and positive radius, existence of a signed matrix with the specified complex eigenvalue is equivalent to the two-part criterion. The second obligation is constancy on open grid components for independently chosen positive radii.",
+      "correspondence": "The README and Target match term by term under the indexing ℓ=j+1. Feasibility and all strict cap comparisons match exactly, and the preconnected-set formulation expresses open-component constancy on the real line.",
+      "definitions": "Section 2.1 uses A_ij for an edge j→i. Section 4.2 defines the spanning cycle, optional returns and cycle products. The target uses zero-based indices and signed exact support with the prescribed product sign on each cycle.",
+      "hypotheses": "The target has N=n+1≥2, a finite distinct optional return set excluding the spanning return, fixed ±1 arc signs, real matrices and strictly positive magnitudes. The angles are in (0,π) and radii are positive.",
+      "reviewer": "site-review-2HjB1lVNq7a0Qhv7u0CQVsDxKrRKIY65h7QpMYAGuzA",
+      "scope": "The classification specializes the explicit sign-restriction branch of the original p.34 question to the named common-anchor family of pp.19–21 and the directed cycle on p.18. The exact criterion and finite grid are credited to the subsequent Trureturing solution. General topologies, bounded magnitudes and separate sufficient-condition inquiries extend beyond this subquestion.",
+      "source_statement": "The explicit question at p.34 asks whether angular characterizations and sufficient conditions extend to exact support or additional sign or magnitude restrictions. The frozen statement answers the common-anchor sign-restricted angular classification with freely varying positive magnitudes."
+    },
+    "dependencies": "The frozen target imports Mathlib. Fixed signed_spectral_angle and signed_spectral_angle_iff_on_grid_cell supply both obligations. Imported helper source files are absent from the handoff, so elaboration of their adapter is reserved for repository CI.",
+    "domains": "The matrix index is Fin (n+1) with n>0. Optional returns form a Finset and signs are real functions constrained to ±1. Eigenvalues belong to the complex spectrum of the real matrix mapped into ℂ.",
+    "nonvacuity": "Every allowed graph and sign assignment admits a signed matrix obtained by assigning the specified sign to each arc. The fixed upstream example in lines 327–365 gives differing answers for two sign patterns on the same graph. The finite grid leaves open components.",
+    "preparer": "site-publication-9b0b923b97749a50bbd5068833c7d95517e547fb",
+    "reviewer": "site-review-2HjB1lVNq7a0Qhv7u0CQVsDxKrRKIY65h7QpMYAGuzA",
+    "source_sha256": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d",
+    "target_digest": "5a953cdd72c0598c4a9b6e3561cdb4755a010c93586297671b8f154cf5cb275d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jonas Michel",
+      "Fearghal O’Donncha",
+      "Biswajit Basu"
+    ],
+    "locator": "arXiv:2612.12926v1, §6, p. 34, paragraph beginning “Finally, the results rely on the convention”, specialized to prescribed signs and freely varying positive magnitudes for the common-anchor family of §4.2, pp. 19–21. See also §2.1 for the matrix and angle conventions.",
+    "path": "README.md",
+    "prior_credit": "Michel, O’Donncha and Basu posed the extension question and proved the common-anchor classification for the family allowing zero weights. Trureturing contributors obtained the prescribed-sign pointwise criterion and grid-cell constancy at the cited revision.",
+    "revision": "9b0b923b97749a50bbd5068833c7d95517e547fb",
+    "sha256": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d"
+  },
+  "source_digest": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d",
+  "sources": {
+    "README.md": {
+      "sha256": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef MichelPrescribedSigns.isSign (x : ℝ) : Prop := x = 1 ∨ x = -1\n\ndef MichelPrescribedSigns.allowedArc {n : ℕ} (T : Finset (Fin (n + 1)))\n    (src dst : Fin (n + 1)) : Prop :=\n  src.val + 1 = dst.val ∨ (dst = 0 ∧ (src = Fin.last n ∨ src ∈ T))\n\ndef MichelPrescribedSigns.signedSupport {n : ℕ} (T : Finset (Fin (n + 1)))\n    (shift ret : Fin (n + 1) → ℝ) (A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) : Prop :=\n  (∀ dst src, A dst src ≠ 0 ↔ MichelPrescribedSigns.allowedArc T src dst) ∧\n    (∀ dst src, src.val + 1 = dst.val → 0 < shift src * A dst src) ∧\n    (∀ src, MichelPrescribedSigns.allowedArc T src 0 → 0 < ret src * A 0 src)\n\nnoncomputable def MichelPrescribedSigns.cycleSign {n : ℕ}\n    (shift ret : Fin (n + 1) → ℝ) (j : Fin (n + 1)) : ℝ :=\n  ret j * ∏ k : Fin (n + 1), if k < j then shift k else 1\n\ndef MichelPrescribedSigns.realizes {n : ℕ} (T : Finset (Fin (n + 1)))\n    (shift ret : Fin (n + 1) → ℝ) (θ r : ℝ) : Prop :=\n  ∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ,\n    MichelPrescribedSigns.signedSupport T shift ret A ∧\n      (r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I) ∈ spectrum ℂ (A.map (fun x => (x : ℂ)))\n\ndef MichelPrescribedSigns.scalarTest {ι : Type*} (s c : ℝ) (b a : ι → ℝ) : Prop :=\n  ((s ≠ 0 → ∃ j, 0 < b j * s) ∧\n    (s = 0 → (∀ j, b j = 0) ∨ (∃ j k, 0 < b j ∧ b k < 0))) ∧\n  ((s = 0 ∧ 0 < c) ∨\n    (∃ j, 0 < b j * s ∧ 0 < b j * (c * b j - a j * s)) ∨\n    (∃ j, b j = 0 ∧ a j < 0) ∨\n    (∃ j k, 0 < b j ∧ b k < 0 ∧ -a j * b k + a k * b j < 0))\n\ndef MichelPrescribedSigns.angleTest {n : ℕ} (T : Finset (Fin (n + 1)))\n    (shift ret : Fin (n + 1) → ℝ) (θ : ℝ) : Prop :=\n  let σ := MichelPrescribedSigns.cycleSign shift ret\n  let s := Real.sin (((n + 1 : ℕ) : ℝ) * θ)\n  let c := σ (Fin.last n) * Real.cos (((n + 1 : ℕ) : ℝ) * θ)\n  let b : T → ℝ := fun j => σ j * Real.sin (((n - j.val.val : ℕ) : ℝ) * θ)\n  let a : T → ℝ := fun j => σ (Fin.last n) * σ j * Real.cos (((n - j.val.val : ℕ) : ℝ) * θ)\n  MichelPrescribedSigns.scalarTest s c b a\n\ndef MichelPrescribedSigns.angleGrid (N : ℕ) : Set ℝ :=\n  {θ | ∃ d : ℕ, 0 < d ∧ d ≤ N ∧\n    ∃ k : ℕ, k ≤ d ∧ θ = (k : ℝ) * Real.pi / (d : ℝ)}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ∀ T : Finset (Fin (n + 1)), Fin.last n ∉ T →\n    ∀ shift ret : Fin (n + 1) → ℝ,\n      (∀ k, MichelPrescribedSigns.isSign (shift k)) →\n      (∀ k, MichelPrescribedSigns.isSign (ret k)) →\n      (∀ θ r : ℝ, 0 < θ → θ < Real.pi → 0 < r →\n        (MichelPrescribedSigns.realizes T shift ret θ r ↔\n          MichelPrescribedSigns.angleTest T shift ret θ)) ∧\n      (∀ U : Set ℝ, IsPreconnected U → U ⊆ Set.Ioo (0 : ℝ) Real.pi →\n        Disjoint U (MichelPrescribedSigns.angleGrid (n + 1)) →\n        ∀ θ φ : ℝ, θ ∈ U → φ ∈ U → ∀ r t : ℝ, 0 < r → 0 < t →\n          (MichelPrescribedSigns.realizes T shift ret θ r ↔\n            MichelPrescribedSigns.realizes T shift ret φ t))\n",
+    "state": "preparing",
+    "target_digest": "5a953cdd72c0598c4a9b6e3561cdb4755a010c93586297671b8f154cf5cb275d"
+  },
+  "target_id": "proposition"
+}

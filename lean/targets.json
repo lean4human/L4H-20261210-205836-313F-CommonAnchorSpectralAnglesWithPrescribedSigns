@@ -24,6 +24,30 @@
           "value": "为每种指定符号给出有限三角判据，并通过开网格分支和单独的网格点确定可实现的谱角。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty optional returns, the anchor loop, mixed signs, zero optional sine coefficients, equality at the strict cap and interior grid points are covered. Both endpoints are excluded from the angle interval.",
+        "correspondence": {
+          "conclusion": "For every allowed graph, signs, angle and positive radius, existence of a signed matrix with the specified complex eigenvalue is equivalent to the two-part criterion. The second obligation is constancy on open grid components for independently chosen positive radii.",
+          "correspondence": "The README and Target match term by term under the indexing ℓ=j+1. Feasibility and all strict cap comparisons match exactly, and the preconnected-set formulation expresses open-component constancy on the real line.",
+          "definitions": "Section 2.1 uses A_ij for an edge j→i. Section 4.2 defines the spanning cycle, optional returns and cycle products. The target uses zero-based indices and signed exact support with the prescribed product sign on each cycle.",
+          "hypotheses": "The target has N=n+1≥2, a finite distinct optional return set excluding the spanning return, fixed ±1 arc signs, real matrices and strictly positive magnitudes. The angles are in (0,π) and radii are positive.",
+          "reviewer": "site-review-2HjB1lVNq7a0Qhv7u0CQVsDxKrRKIY65h7QpMYAGuzA",
+          "scope": "The classification specializes the explicit sign-restriction branch of the original p.34 question to the named common-anchor family of pp.19–21 and the directed cycle on p.18. The exact criterion and finite grid are credited to the subsequent Trureturing solution. General topologies, bounded magnitudes and separate sufficient-condition inquiries extend beyond this subquestion.",
+          "source_statement": "The explicit question at p.34 asks whether angular characterizations and sufficient conditions extend to exact support or additional sign or magnitude restrictions. The frozen statement answers the common-anchor sign-restricted angular classification with freely varying positive magnitudes."
+        },
+        "dependencies": "The frozen target imports Mathlib. Fixed signed_spectral_angle and signed_spectral_angle_iff_on_grid_cell supply both obligations. Imported helper source files are absent from the handoff, so elaboration of their adapter is reserved for repository CI.",
+        "domains": "The matrix index is Fin (n+1) with n>0. Optional returns form a Finset and signs are real functions constrained to ±1. Eigenvalues belong to the complex spectrum of the real matrix mapped into ℂ.",
+        "evidence": {
+          "audit_sha256": "891ef8262460edecccf8f84a0868fd82fb5f2275e2dd794a39c208e824f85e35",
+          "owner_pull_request": 1,
+          "proposal_sha256": "15959efb6bbf6083930b5dc966b739f73a2cd167e292f1794c25dcc7d286df3e"
+        },
+        "nonvacuity": "Every allowed graph and sign assignment admits a signed matrix obtained by assigning the specified sign to each arc. The fixed upstream example in lines 327–365 gives differing answers for two sign patterns on the same graph. The finite grid leaves open components.",
+        "preparer": "site-publication-9b0b923b97749a50bbd5068833c7d95517e547fb",
+        "reviewer": "site-review-2HjB1lVNq7a0Qhv7u0CQVsDxKrRKIY65h7QpMYAGuzA",
+        "source_sha256": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d",
+        "target_digest": "5a953cdd72c0598c4a9b6e3561cdb4755a010c93586297671b8f154cf5cb275d"
+      },
       "source": {
         "authors": [
           "Jonas Michel",
@@ -36,7 +60,7 @@
         "revision": "9b0b923b97749a50bbd5068833c7d95517e547fb",
         "sha256": "e8e9f2a261a4ea563c570eeb5eabb7885a6a370bc01dae99089f7715dc27e65d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a953cdd72c0598c4a9b6e3561cdb4755a010c93586297671b8f154cf5cb275d"
     }
   }
